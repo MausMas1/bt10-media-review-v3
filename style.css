@@ -166,13 +166,6 @@ h1 span + span { color: var(--muted); }
   transition: opacity .32s ease, visibility 0s;
 }
 
-.hero-frame img.current { animation: reveal-color 1.5s .42s both; }
-
-@keyframes reveal-color {
-  from { filter: grayscale(1); }
-  to { filter: grayscale(0); }
-}
-
 .frame-action {
   position: absolute;
   inset: 0;
@@ -398,8 +391,7 @@ h1 span + span { color: var(--muted); }
 }
 .frame-images video.current { opacity: 1; visibility: visible; transition: opacity .6s var(--ease-out), visibility 0s; }
 
-/* 1. Hero zwart-wit → kleur (hover op desktop, scrollen/tikken op telefoon)
-   7. en een langzame documentaire-zoom op de foto die in beeld is */
+/* Hero: zwart-wit naar kleur bij scrollen, met een langzame zoom. */
 .hero-frame img {
   filter: grayscale(1) brightness(.86) contrast(1.06);
   transition: opacity .6s var(--ease-out), visibility 0s linear .6s, filter .9s var(--ease-out);
@@ -408,7 +400,7 @@ h1 span + span { color: var(--muted); }
   animation: hero-zoom 9s linear both;
   transition: opacity .6s var(--ease-out), visibility 0s, filter .9s var(--ease-out);
 }
-.hero-frame:hover img, .hero-frame.is-color img { filter: grayscale(0) brightness(1) contrast(1); }
+.hero-frame.is-color img { filter: grayscale(0) brightness(1) contrast(1); }
 .gallery.hero-frame:hover .frame-images img.current { transform: none; }
 @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
 

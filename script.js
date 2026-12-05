@@ -3,7 +3,6 @@
 document.documentElement.classList.add('js');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 const pad = value => String(value).padStart(2, '0');
 
@@ -166,15 +165,15 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   }
 });
 
-// Hero: zwart-wit naar kleur. Met muis bij hover (CSS); op telefoon zodra je
-// gaat scrollen of op de foto tikt.
+// Laat de hero bij de eerste scroll naar kleur overgaan.
 const heroFrame = document.querySelector('.hero-frame');
-if (heroFrame && !canHover.matches) {
+if (heroFrame) {
   const colorize = () => {
-    if (window.scrollY > 24) heroFrame.classList.add('is-color');
+    if (window.scrollY <= 24) return;
+    heroFrame.classList.add('is-color');
+    window.removeEventListener('scroll', colorize);
   };
   window.addEventListener('scroll', colorize, { passive: true });
-  heroFrame.addEventListener('touchstart', () => heroFrame.classList.add('is-color'), { passive: true });
   colorize();
 }
 
