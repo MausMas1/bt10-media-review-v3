@@ -150,7 +150,7 @@ h1 span + span { color: var(--muted); }
   background: var(--panel);
 }
 
-.hero-frame { aspect-ratio: 10 / 9; }
+.hero-frame { width: 100%; aspect-ratio: 10 / 9; }
 .frame-images, .frame-images img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .frame-images img {
@@ -329,10 +329,13 @@ h1 span + span { color: var(--muted); }
   :root { --gutter: clamp(17px, 5vw, 33px); }
   .site-header { min-height: 72px; }
   .brand { width: 67px; }
-  .hero { grid-template-columns: 1fr; gap: 26px; padding-block: 26px 56px; }
-  h1 { font-size: clamp(2.85rem, 13.2vw, 6.5rem); margin-block: 25px 23px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 20px 44px; }
+  h1 { font-size: clamp(2.85rem, 13.2vw, 6.5rem); margin-block: 18px 16px; }
   .portfolio-icon { width: 44px; height: 44px; }
-  .hero-frame { aspect-ratio: 6 / 5; }
+  .hero-frame { aspect-ratio: auto; }
+  /* Reserve the frame height in flow in WebKit, where its slides are absolute. */
+  .hero-frame::before { content: ""; display: block; padding-top: 75%; }
+  .hero-frame .frame-images img:first-of-type { object-position: center top; }
   .section-header { min-height: 72px; }
 }
 
@@ -418,7 +421,9 @@ h1 > span:nth-child(2) > span { animation-delay: .1s; }
 @keyframes line-rise { from { transform: translateY(110%); } }
 .identity { animation: fade-up .9s .05s var(--ease-out) both; }
 .portfolio-link { animation: fade-up .9s .45s var(--ease-out) both; }
-.hero-frame { animation: frame-unveil 1.4s .15s var(--ease-out) both; }
+@media (min-width: 761px) {
+  .hero-frame { animation: frame-unveil 1.4s .15s var(--ease-out) both; }
+}
 .site-header { animation: fade-in 1s var(--ease-out) both; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
 @keyframes fade-in { from { opacity: 0; } }
