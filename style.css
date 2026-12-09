@@ -72,14 +72,27 @@ img { display: block; max-width: 100%; }
 .brand img { width: 100%; height: auto; }
 .site-header nav { display: flex; align-items: center; gap: clamp(22px, 3.25vw, 54px); }
 .site-header nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: .9375rem;
   font-weight: 500;
-  transition: color .2s ease;
 }
-.site-header nav a:hover, .contact-links a:hover { color: var(--lime); }
+
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after { transform: scaleX(1); }
 
 .hero {
   display: grid;
